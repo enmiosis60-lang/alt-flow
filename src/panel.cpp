@@ -5,15 +5,18 @@
 #include "shared.hpp"
 
 #include <Geode/Geode.hpp>
+#include <Geode/loader/SettingV3.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 #include <Geode/ui/Notification.hpp>
 #include <Geode/ui/Popup.hpp>
 
 #include <array>
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <functional>
 #include <string>
+#include <utility>
 
 using namespace geode::prelude;
 

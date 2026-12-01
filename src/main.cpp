@@ -6,6 +6,7 @@
 #include "shared.hpp"
 
 #include <Geode/Geode.hpp>
+#include <Geode/loader/SettingV3.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/PauseLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
@@ -13,6 +14,9 @@
 #include <Geode/ui/Notification.hpp>
 
 #include <chrono>
+#include <algorithm>
+#include <cmath>
+#include <utility>
 
 using namespace geode::prelude;
 
