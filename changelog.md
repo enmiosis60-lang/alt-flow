@@ -1,3 +1,10 @@
+# v1.9.1
+- Target GD 2.2091 with Geode 6.0.0 on Windows, Android32 and Android64.
+- Include the settings and standard library headers explicitly for the v6 SDK.
+- Select Win64 and the manifest's SDK explicitly in GitHub Actions.
+- Validate the packaged game targets and withhold the final artifact when any platform is missing.
+- Source migration only: compilation and in-game validation are pending.
+
 # v1.9.0
 - Ascending and descending wave spam. New Wave page: pick Level, Up or Down and an angle from 5 to 35 degrees. Up and Down keep your CPS and tilt the zigzag; Level works as before.
 - The Live page says Climbing or Falling while the assist flies a tilted wave.
