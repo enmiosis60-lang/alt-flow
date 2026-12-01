@@ -26,9 +26,13 @@ elif "v" + found.group(1) != version:
     errors.append(f"CMakeLists.txt VERSION {found.group(1)} and mod.json {version} differ - keep them the same")
 
 gd = mod.get("gd", {})
+if mod.get("geode") != "6.0.0":
+    errors.append("This migration requires the Geode 6.0.0 SDK")
 for platform in ("win", "android"):  # "android" covers both the 32-bit and the 64-bit build
     if platform not in gd:
         errors.append(f"mod.json gd has no {platform!r} entry")
+    elif gd[platform] != "2.2091":
+        errors.append(f"{platform}: this migration targets GD 2.2091, not {gd[platform]!r}")
 
 for rel in mod.get("resources", {}).get("files", []):
     if not (root / rel).is_file():
