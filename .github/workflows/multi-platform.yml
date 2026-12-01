@@ -17,6 +17,7 @@ jobs:
         config:
           - name: Windows
             os: windows-latest
+            target: Win64
 
           - name: Android32
             os: ubuntu-latest
@@ -47,6 +48,7 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: given
           combine: true
           target: ${{ matrix.config.target }}
 
@@ -60,11 +62,6 @@ jobs:
     steps:
       - uses: geode-sdk/build-geode-mod/combine@main
         id: build
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Alt Flow
-          path: ${{ steps.build.outputs.build-output }}
 
       - name: Check every platform is in the package
         shell: bash
@@ -86,6 +83,9 @@ jobs:
               with zipfile.ZipFile(path) as z:
                   names = z.namelist()
                   info = json.loads(z.read("mod.json"))
+              if info.get("id") != "alternate.altflow" or info.get("gd") != {"win": "2.2091", "android": "2.2091"}:
+                  print("::error title=Alt Flow::Unexpected mod ID or Geometry Dash target in package")
+                  sys.exit(1)
               lines += [f"`{os.path.basename(path)}` - {info.get('name')} {info.get('version')}", ""]
               checks = [
                   ("Windows", any(n.endswith(".dll") for n in names)),
@@ -111,3 +111,9 @@ jobs:
                   f.write(text)
           sys.exit(1 if missing else 0)
           PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alt Flow
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
